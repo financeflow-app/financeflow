@@ -94,6 +94,7 @@ def subscribe():
     except urllib.error.HTTPError as e:
         body = json.loads(e.read().decode())
         if body.get('title') == 'Member Exists':
+            threading.Thread(target=send_welcome_email, args=(email,)).start()
             return jsonify({'success': True, 'message': '¡Ya estabas en la lista!'})
         return jsonify({'success': False, 'message': 'Error al registrar'}), 400
 
